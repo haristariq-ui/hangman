@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gallows - Hangman Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="mainMenu" class="container menu-container">
+        <div class="menu-content">
+            <h1 class="game-title">🏁 THE GALLOWS 🏁</h1>
+            <p class="subtitle">A life hangs in the balance...</p>
+            <p class="subtitle">One word holds the key to their fate.</p>
+            <div class="menu-divider"></div>
+            <p class="menu-text">You have limited guesses. Choose wisely.</p>
+            <p class="menu-text">Each wrong letter tightens the noose.</p>
+            <div class="menu-divider"></div>
+            <p class="menu-text">Will you uncover the word in time...</p>
+            <p class="menu-text">or witness the final drop?</p>
+            
+            <div class="menu-buttons">
+                <button class="btn btn-start" onclick="startGame()">1. START GAME</button>
+                <button class="btn btn-leaderboard" onclick="showLeaderboard()">2. SHOW LEADERBOARD</button>
+                <button class="btn btn-exit" onclick="exitGame()">3. EXIT GAME</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="container game-container" style="display:none;">
+        <div class="game-header">
+            <h2>The Gallows - Hangman</h2>
+            <div class="stats">
+                <span>Score: <strong id="scoreDisplay">0</strong></span>
+                <span>Attempts Left: <strong id="attemptsDisplay">6</strong></span>
+            </div>
+        </div>
+
+        <div class="game-content">
+            <div class="hangman-section">
+                <svg id="hangmanSvg" class="hangman-drawing" viewBox="0 0 200 250">
+                    <!-- Gallows -->
+                    <line x1="10" y1="230" x2="150" y2="230" stroke="black" stroke-width="4"/>
+                    <line x1="50" y1="230" x2="50" y2="20" stroke="black" stroke-width="4"/>
+                    <line x1="50" y1="20" x2="130" y2="20" stroke="black" stroke-width="4"/>
+                    <line x1="130" y1="20" x2="130" y2="50" stroke="black" stroke-width="4"/>
+                    
+                    <!-- Head -->
+                    <circle id="head" cx="130" cy="70" r="20" stroke="black" stroke-width="2" fill="none" style="display:none"/>
+                    
+                    <!-- Body -->
+                    <line id="body" x1="130" y1="90" x2="130" y2="150" stroke="black" stroke-width="2" style="display:none"/>
+                    
+                    <!-- Left Arm -->
+                    <line id="leftArm" x1="130" y1="110" x2="100" y2="130" stroke="black" stroke-width="2" style="display:none"/>
+                    
+                    <!-- Right Arm -->
+                    <line id="rightArm" x1="130" y1="110" x2="160" y2="130" stroke="black" stroke-width="2" style="display:none"/>
+                    
+                    <!-- Left Leg -->
+                    <line id="leftLeg" x1="130" y1="150" x2="110" y2="190" stroke="black" stroke-width="2" style="display:none"/>
+                    
+                    <!-- Right Leg -->
+                    <line id="rightLeg" x1="130" y1="150" x2="150" y2="190" stroke="black" stroke-width="2" style="display:none"/>
+                </svg>
+            </div>
+
+            <div class="word-section">
+                <div class="word-display">
+                    <h3>Word:</h3>
+                    <div id="wordDisplay" class="word-blanks"></div>
+                </div>
+
+                <div class="wrong-guesses">
+                    <h3>Wrong Guesses:</h3>
+                    <div id="wrongGuessesDisplay" class="wrong-letters"></div>
+                </div>
+
+                <div class="clue-section">
+                    <button class="btn btn-clue" onclick="showClue()">? Get Clue</button>
+                    <p id="clueDisplay" class="clue-text"></p>
+                </div>
+
+                <div class="letter-input">
+                    <input type="text" id="guessInput" placeholder="Enter a letter (a-z)" maxlength="1" onkeypress="handleKeyPress(event)">
+                    <button class="btn btn-guess" onclick="makeGuess()">Guess Letter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="leaderboardScreen" class="container leaderboard-container" style="display:none;">
+        <div class="leaderboard-content">
+            <h2>LEADERBOARD</h2>
+            <table id="leaderboardTable" class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player Name</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                </tbody>
+            </table>
+            <button class="btn btn-back" onclick="backToMenu()">Back to Menu</button>
+        </div>
+    </div>
+
+    <div id="endGameScreen" class="container end-game-container" style="display:none;">
+        <div class="end-game-content">
+            <h2 id="endGameTitle">Game Over!</h2>
+            <p id="endGameMessage"></p>
+            <div class="final-stats">
+                <p>Final Score: <strong id="finalScore">0</strong></p>
+                <p>Word: <strong id="finalWord"></strong></p>
+            </div>
+
+            <div class="name-input">
+                <input type="text" id="playerNameInput" placeholder="Enter your name (letters only)" maxlength="20">
+                <button class="btn btn-submit" onclick="submitScore()">Submit Score</button>
+            </div>
+
+            <div id="relatedWordSection" style="display:none;" class="related-word-section">
+                <p id="relatedWordMessage"></p>
+                <button class="btn btn-yes" onclick="playRelatedWord()">Yes (y)</button>
+                <button class="btn btn-no" onclick="goToMenu()">No (any key)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

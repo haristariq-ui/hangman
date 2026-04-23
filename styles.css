@@ -1,0 +1,471 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* MENU SCREEN */
+.menu-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-content {
+    background: white;
+    border-radius: 15px;
+    padding: 50px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 600px;
+}
+
+.game-title {
+    font-size: 3.5em;
+    color: #d63031;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #555;
+    margin: 10px 0;
+    font-style: italic;
+}
+
+.menu-divider {
+    border-top: 2px solid #667eea;
+    margin: 20px 0;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.menu-text {
+    font-size: 1em;
+    color: #666;
+    margin: 8px 0;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-leaderboard {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.btn-leaderboard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+}
+
+.btn-exit {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.btn-exit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+}
+
+/* GAME SCREEN */
+.game-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 15px;
+}
+
+.game-header h2 {
+    color: #d63031;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    font-size: 1.2em;
+    color: #555;
+}
+
+.stats span {
+    background: #f0f0f0;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.game-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.hangman-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hangman-drawing {
+    max-width: 250px;
+    height: auto;
+    background: #f9f9f9;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.word-section {
+    flex: 1;
+}
+
+.word-display {
+    margin-bottom: 25px;
+}
+
+.word-display h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.word-blanks {
+    background: #f0f0f0;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 2em;
+    letter-spacing: 10px;
+    font-weight: bold;
+    color: #667eea;
+    text-align: center;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wrong-guesses {
+    margin-bottom: 25px;
+}
+
+.wrong-guesses h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.wrong-letters {
+    background: #ffe0e0;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.2em;
+    color: #d63031;
+    min-height: 40px;
+    border: 2px solid #d63031;
+}
+
+.clue-section {
+    margin-bottom: 25px;
+}
+
+.btn-clue {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: white;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.btn-clue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(250, 112, 154, 0.4);
+}
+
+.clue-text {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 15px;
+    border-radius: 4px;
+    color: #856404;
+    font-size: 1em;
+    min-height: 20px;
+    white-space: pre-wrap;
+}
+
+.letter-input {
+    display: flex;
+    gap: 10px;
+}
+
+.letter-input input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+}
+
+.letter-input input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 10px rgba(118, 75, 162, 0.3);
+}
+
+.btn-guess {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 25px;
+    width: 150px;
+}
+
+.btn-guess:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* LEADERBOARD SCREEN */
+.leaderboard-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.leaderboard-content {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+}
+
+.leaderboard-content h2 {
+    text-align: center;
+    color: #d63031;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.leaderboard-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.leaderboard-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.leaderboard-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.leaderboard-table tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.leaderboard-table tbody tr:hover {
+    background: #f0f0f0;
+}
+
+.btn-back {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    width: 100%;
+    padding: 12px;
+}
+
+.btn-back:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+}
+
+/* END GAME SCREEN */
+.end-game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.end-game-content {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    text-align: center;
+}
+
+.end-game-content h2 {
+    color: #d63031;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+#endGameMessage {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.final-stats {
+    background: #f0f0f0;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.final-stats p {
+    font-size: 1.1em;
+    color: #333;
+    margin: 10px 0;
+}
+
+.name-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.name-input input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: 'Courier New', monospace;
+}
+
+.name-input input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 10px rgba(118, 75, 162, 0.3);
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 25px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.related-word-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #667eea;
+}
+
+#relatedWordMessage {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.btn-yes, .btn-no {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 10px 20px;
+    margin: 5px;
+}
+
+.btn-yes:hover, .btn-no:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .game-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .game-title {
+        font-size: 2.5em;
+    }
+
+    .menu-content {
+        padding: 30px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .letter-input {
+        flex-direction: column;
+    }
+
+    .btn-guess {
+        width: 100%;
+    }
+}
